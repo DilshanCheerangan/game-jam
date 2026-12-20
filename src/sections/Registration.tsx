@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ShieldCheck, Sparkles, RotateCcw } from "lucide-react";
 import { Sprite } from "../components/Sprite";
+import { CustomSprite } from "../components/CustomSprite";
+import { defaultCharacter, type CharacterConfig } from "../data/character";
 const characters = [
   {
     name: "The Coder",
@@ -46,7 +48,11 @@ const empty: Profile = {
   teamSize: "2",
 };
 const steps = ["Character", "Player profile", "Your squad", "Review"];
-export function Registration() {
+export function Registration({
+  customSprite = defaultCharacter,
+}: {
+  customSprite?: CharacterConfig;
+}) {
   const [step, setStep] = useState(0);
   const [character, setCharacter] = useState<number | null>(null);
   const [profile, setProfile] = useState<Profile>({ ...empty });
@@ -111,7 +117,7 @@ export function Registration() {
     <section id="register" className="section registration-section">
       <div className="registration-intro reveal">
         <p className="eyebrow">
-          <span>05</span> CHARACTER CREATION
+          <span>06</span> CHARACTER CREATION
         </p>
         <h2>
           Build your
@@ -133,7 +139,7 @@ export function Registration() {
         <div className="registration-art" aria-hidden="true">
           <span className="orbit orbit-one" />
           <span className="orbit orbit-two" />
-          <Sprite variant={character ?? 3} />
+          <CustomSprite config={customSprite} />
           <span className="character-shadow" />
           <span className="floating-star star-one">✦</span>
           <span className="floating-star star-two">+</span>
@@ -168,7 +174,7 @@ export function Registration() {
               you’ll team up and start prototyping.
             </p>
             <div className="completion-summary">
-              <Sprite variant={character ?? 3} />
+              <CustomSprite config={customSprite} />
               <div>
                 <strong>{profile.name}</strong>
                 <span>

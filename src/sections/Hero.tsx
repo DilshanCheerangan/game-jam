@@ -3,6 +3,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ChevronDown, Sparkles, Gamepad2 } from "lucide-react";
 import { Landscape, ParticleField } from "../components/Landscape";
 import { Sprite } from "../components/Sprite";
+import { CustomSprite } from "../components/CustomSprite";
+import { defaultCharacter, type CharacterConfig } from "../data/character";
 import { event } from "../data/event";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 const AdventureGame = lazy(() => import("../game/AdventureGame"));
@@ -30,7 +32,11 @@ type Debris = {
   maxLife: number;
 };
 
-export function Hero() {
+export function Hero({
+  customSprite = defaultCharacter,
+}: {
+  customSprite?: CharacterConfig;
+}) {
   const [playing, setPlaying] = useState(false);
   const playingRef = useRef(false);
   playingRef.current = playing;
@@ -619,7 +625,7 @@ export function Hero() {
           />
           <div className="hero-platform-player" ref={platformPlayer}>
             <div className="hero-player-sprite" ref={playerSpriteWrap}>
-              <Sprite variant={3} />
+              <CustomSprite config={customSprite} />
             </div>
           </div>
         </div>

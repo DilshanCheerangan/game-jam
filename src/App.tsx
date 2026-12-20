@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SceneTransition } from "./components/SceneTransition";
@@ -9,14 +9,18 @@ import { About } from "./sections/About";
 import { WorldExplorer } from "./sections/WorldExplorer";
 import { EventInventory } from "./sections/EventInventory";
 import { QuestMap } from "./sections/QuestMap";
+import { CharacterStudio } from "./sections/CharacterStudio";
 import { Registration } from "./sections/Registration";
 import { FAQ } from "./sections/FAQ";
 import { Footer } from "./sections/Footer";
 import { useReducedMotion } from "./hooks/useReducedMotion";
+import { defaultCharacter, type CharacterConfig } from "./data/character";
 gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const [characterConfig, setCharacterConfig] =
+    useState<CharacterConfig>(defaultCharacter);
   useEffect(() => {
     if (reduced) return;
     const ctx = gsap.context(() => {
@@ -62,6 +66,7 @@ export default function App() {
             "#101023",
             "#11151b",
             "#0b1819",
+            "#131124",
             "#141122",
             "#0c141a",
           ];
@@ -98,18 +103,23 @@ export default function App() {
       <BootScreen />
       <GameHUD />
       <main id="main" tabIndex={-1}>
-        <Hero />
+        <Hero customSprite={characterConfig} />
         <SceneTransition chapter="CHAPTER 01" destination="THE VILLAGE" />
         <About />
         <SceneTransition tone="magic" chapter="CHAPTER 02" destination="WORLDS UNFOLD" />
         <WorldExplorer />
-        <SceneTransition chapter="CHAPTER 03" destination="PACK YOUR INVENTORY" />
+        <SceneTransition chapter="CHAPTER 03" destination="JAM SPECS" />
         <EventInventory />
         <SceneTransition tone="gold" chapter="CHAPTER 04" destination="THE QUEST MAP" />
         <QuestMap />
-        <SceneTransition tone="magic" chapter="CHAPTER 05" destination="CHOOSE YOUR PARTY" />
-        <Registration />
-        <SceneTransition chapter="CHAPTER 06" destination="THE CAMPFIRE" />
+        <SceneTransition tone="magic" chapter="CHAPTER 05" destination="CHARACTER STUDIO" />
+        <CharacterStudio
+          config={characterConfig}
+          onChange={setCharacterConfig}
+        />
+        <SceneTransition tone="gold" chapter="CHAPTER 06" destination="JAMMER PROFILE" />
+        <Registration customSprite={characterConfig} />
+        <SceneTransition chapter="CHAPTER 07" destination="FAQ" />
         <FAQ />
       </main>
       <Footer />

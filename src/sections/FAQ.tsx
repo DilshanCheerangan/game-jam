@@ -5,7 +5,7 @@ export function FAQ() {
     <section id="faq" className="section faq-section">
       <div className="faq-intro reveal">
         <p className="eyebrow">
-          <span>06</span> FAQ
+          <span>07</span> FAQ
         </p>
         <h2>
           Got

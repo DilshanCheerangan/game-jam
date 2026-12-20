@@ -59,6 +59,7 @@ export function GameHUD() {
     "worlds",
     "inventory",
     "programme",
+    "studio",
     "register",
     "faq",
   ].indexOf(active);

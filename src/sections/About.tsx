@@ -60,7 +60,13 @@ export function About() {
           </div>
         </div>
         <div className="npc-panel reveal">
-          <div className="village-window">
+          <div
+            className="village-window"
+            onClick={() => {
+              if (count < dialogue[line].length) setCount(dialogue[line].length);
+              else setLine((line + 1) % 4);
+            }}
+          >
             <span className="pixel-tree tree-a">♠</span>
             <div className="cottage">
               <i />
@@ -68,6 +74,8 @@ export function About() {
               <span />
             </div>
             <span className="pixel-tree tree-b">♠</span>
+            <span className="village-firefly firefly-a" aria-hidden="true" />
+            <span className="village-firefly firefly-b" aria-hidden="true" />
             <Sprite variant={3} />
             <span className="npc-marker">!</span>
             <div className="village-ground" />

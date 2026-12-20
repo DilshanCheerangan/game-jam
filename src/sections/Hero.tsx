@@ -525,6 +525,27 @@ export function Hero({
         }
       }
 
+      // Collect HiddenSparks when the player touches them in manual mode
+      if (manualRef.current) {
+        const sparkEls = document.querySelectorAll<HTMLButtonElement>(
+          ".collectible-spark:not(:disabled)",
+        );
+        for (const sparkEl of sparkEls) {
+          const sr = sparkEl.getBoundingClientRect();
+          const sx = sr.left - layerRect.left;
+          const sy = sr.top - layerRect.top;
+          if (
+            state.x + PLAYER_W > sx + 8 &&
+            state.x < sx + sr.width - 8 &&
+            state.y + PLAYER_H > sy + 8 &&
+            state.y < sy + sr.height - 8
+          ) {
+            sparkEl.click();
+            spawnDebris(sx + sr.width / 2, sy + sr.height / 2, "#fbbf24", 10);
+          }
+        }
+      }
+
       // Smoothly recover squash & stretch + walk bob
       state.scaleX += (1 - state.scaleX) * Math.min(1, dt * 14);
       state.scaleY += (1 - state.scaleY) * Math.min(1, dt * 14);

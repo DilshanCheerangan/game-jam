@@ -358,6 +358,14 @@ p {
 .wordmark > svg {
   color: var(--green);
 }
+.wordmark-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #465933;
+  flex-shrink: 0;
+}
 .wordmark-small {
   display: block;
   font-family: var(--body);
@@ -2559,6 +2567,10 @@ p {
   }
   .wordmark > svg {
     width: 25px;
+  }
+  .wordmark-logo {
+    width: 30px;
+    height: 30px;
   }
   .wordmark-small {
     font-size: 8px;

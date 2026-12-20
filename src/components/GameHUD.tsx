@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Gamepad2 } from "lucide-react";
+import { Menu, X } from "lucide-react";
 const links = [
   ["home", "Home"],
   ["about", "About"],
@@ -66,7 +66,13 @@ export function GameHUD() {
     <header className={`hud ${compact ? "compact" : ""}`}>
       <div className="hud-inner">
         <a href="#home" className="wordmark" aria-label="GDA CUSAT home">
-          <Gamepad2 size={28} />
+          <img
+            src="/gda-logo.png"
+            alt=""
+            className="wordmark-logo"
+            width={36}
+            height={36}
+          />
           <span>
             GDA<span className="wordmark-small">CUSAT</span>
           </span>

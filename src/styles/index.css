@@ -720,15 +720,17 @@ p {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #d4e4bf;
-  background: #0a1417d9;
-  border: 1px solid #587348;
-  padding: 9px 13px;
+  color: #e4f1cf;
+  background: #0c181ce8;
+  border: 1px solid #759854;
+  padding: 10px 14px;
   font-family: var(--pixel);
-  font-size: 10px;
-  letter-spacing: 0.8px;
+  font-size: 11px;
+  letter-spacing: 0.7px;
   white-space: nowrap;
-  box-shadow: 4px 4px 0 #07101199;
+  box-shadow:
+    4px 4px 0 #07101199,
+    0 0 18px #bef2641a;
 }
 .platform-hint-dot { color: var(--green); font-size: 8px; animation: blink 1.4s steps(2) infinite; }
 .platform-hint.is-playing { color: var(--green); }

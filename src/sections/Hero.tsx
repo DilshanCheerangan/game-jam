@@ -54,6 +54,7 @@ export function Hero() {
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   const [platformStarted, setPlatformStarted] = useState(false);
+  const manualRef = useRef(false);
   const [brokenLetters, setBrokenLetters] = useState<Set<number>>(new Set());
   const brokenRef = useRef<Set<number>>(new Set());
   brokenRef.current = brokenLetters;
@@ -154,6 +155,60 @@ export function Hero() {
       setTitleHitPulse(true);
       window.clearTimeout(pulseTimer);
       pulseTimer = window.setTimeout(() => setTitleHitPulse(false), 220);
+
+      if (!manualRef.current) {
+        window.setTimeout(() => {
+          if (stopped || manualRef.current) return;
+          setBrokenLetters((current) => {
+            if (!current.has(idx)) return current;
+            const next = new Set(current);
+            next.delete(idx);
+            return next;
+          });
+        }, 2200);
+      }
+    };
+
+    const demo = {
+      timer: 0.9,
+      action: "fireball" as "fireball" | "bonk",
+      targetX: 280,
+      faceDir: 1 as 1 | -1,
+      fired: false,
+      step: 0,
+    };
+
+    const pickRandomLetter = () => {
+      const candidates: { idx: number; cx: number; cy: number }[] = [];
+      const lRect = layer.getBoundingClientRect();
+      for (let i = 0; i < letterRefs.current.length; i++) {
+        if (brokenRef.current.has(i)) continue;
+        const el = letterRefs.current[i];
+        if (!el || el.textContent === "\u00a0") continue;
+        const r = el.getBoundingClientRect();
+        candidates.push({
+          idx: i,
+          cx: r.left - lRect.left + r.width / 2,
+          cy: r.top - lRect.top + r.height / 2,
+        });
+      }
+      if (!candidates.length) return null;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    };
+
+    const fireAt = (face: 1 | -1) => {
+      if (fireballCooldown > 0 || fireballs.length >= 4) return;
+      fireballs.push({
+        x: state.x + (face === 1 ? PLAYER_W - 2 : 2),
+        y: state.y + 10,
+        vx: face * 165 + state.vx * 0.25,
+        vy: -790,
+        life: 1.6,
+      });
+      fireballCooldown = 0.18;
+      state.facing = face;
+      state.scaleX = 1.12;
+      state.scaleY = 0.9;
     };
 
     const isEditableFocused = () => {
@@ -161,30 +216,28 @@ export function Hero() {
       return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
     };
 
+    const takeManualControl = () => {
+      if (!manualRef.current) {
+        manualRef.current = true;
+        setPlatformStarted(true);
+        setBrokenLetters(new Set());
+      }
+    };
+
     const down = (e: KeyboardEvent) => {
       if (playingRef.current || isEditableFocused()) return;
       const key = e.key.toLowerCase();
 
       if (key === "r") {
+        takeManualControl();
         setBrokenLetters(new Set());
         return;
       }
 
       if (key === " ") {
         e.preventDefault();
-        setPlatformStarted(true);
-        if (fireballCooldown <= 0 && fireballs.length < 4) {
-          fireballs.push({
-            x: state.x + (state.facing === 1 ? PLAYER_W - 2 : 2),
-            y: state.y + 10,
-            vx: state.facing * 165 + state.vx * 0.25,
-            vy: -790,
-            life: 1.6,
-          });
-          fireballCooldown = 0.18;
-          state.scaleX = 1.12;
-          state.scaleY = 0.9;
-        }
+        takeManualControl();
+        fireAt(state.facing);
         return;
       }
 
@@ -192,12 +245,12 @@ export function Hero() {
         return;
       }
       e.preventDefault();
+      takeManualControl();
       if (!keys.has(key) && (key === "w" || key === "arrowup")) {
         state.jumpBuffer = 0.11;
         state.jumpHeld = true;
       }
       keys.add(key);
-      setPlatformStarted(true);
     };
 
     const up = (e: KeyboardEvent) => {
@@ -234,10 +287,89 @@ export function Hero() {
       state.coyoteTimer = Math.max(0, state.coyoteTimer - dt);
       state.jumpBuffer = Math.max(0, state.jumpBuffer - dt);
 
-      // Horizontal Mario momentum
-      const left = keys.has("a") || keys.has("arrowleft");
-      const right = keys.has("d") || keys.has("arrowright");
-      const dir = (right ? 1 : 0) - (left ? 1 : 0);
+      // Horizontal Mario momentum (manual or attract-mode AI)
+      let dir = 0;
+      if (manualRef.current) {
+        const left = keys.has("a") || keys.has("arrowleft");
+        const right = keys.has("d") || keys.has("arrowright");
+        dir = (right ? 1 : 0) - (left ? 1 : 0);
+      } else if (initialized) {
+        demo.timer -= dt;
+        const playerCenter = state.x + PLAYER_W / 2;
+
+        if (demo.timer <= 0) {
+          const target = pickRandomLetter();
+          demo.action = Math.random() < 0.6 ? "fireball" : "bonk";
+          demo.fired = false;
+          demo.step = 0;
+          if (demo.action === "fireball" && target) {
+            const standLeft = target.cx > width * 0.5 ? true : Math.random() < 0.5;
+            demo.faceDir = standLeft ? 1 : -1;
+            demo.targetX = Math.max(
+              40,
+              Math.min(width - 60, target.cx - demo.faceDir * 95),
+            );
+            demo.timer = 2.4;
+          } else {
+            // Platform bonk route: pick platform 1 or 3, then platform 2, then jump!
+            const pIdx = Math.random() < 0.5 ? 1 : 3;
+            const pEl = platformRefs.current[pIdx];
+            if (pEl) {
+              const pr = pEl.getBoundingClientRect();
+              demo.targetX = pr.left - layerRect.left + pr.width * 0.5;
+            } else {
+              demo.targetX = width * 0.5;
+            }
+            demo.timer = 3.6;
+          }
+        }
+
+        const dx = demo.targetX - playerCenter;
+        if (demo.action === "fireball") {
+          if (Math.abs(dx) > 18) {
+            dir = Math.sign(dx);
+          } else if (!demo.fired) {
+            demo.fired = true;
+            if (Math.random() < 0.4 && state.grounded) {
+              state.jumpBuffer = 0.11;
+              state.jumpHeld = true;
+            }
+            fireAt(demo.faceDir);
+            demo.timer = Math.min(demo.timer, 1.05);
+          }
+        } else {
+          // Multi-step platform jump & head-bonk
+          if (demo.step === 0) {
+            if (Math.abs(dx) > 22) {
+              dir = Math.sign(dx);
+            } else if (state.grounded) {
+              state.jumpBuffer = 0.11;
+              state.jumpHeld = true;
+              demo.step = 1;
+              const p2 = platformRefs.current[2];
+              if (p2) {
+                const pr2 = p2.getBoundingClientRect();
+                demo.targetX = pr2.left - layerRect.left + pr2.width * (0.25 + Math.random() * 0.5);
+              }
+            }
+          } else if (demo.step === 1) {
+            if (Math.abs(dx) > 20) {
+              dir = Math.sign(dx);
+            }
+            if (state.grounded && state.y < height - 210) {
+              state.jumpBuffer = 0.11;
+              state.jumpHeld = true;
+              demo.step = 2;
+            }
+          } else if (demo.step === 2 && state.grounded) {
+            // On center platform or landed: jump straight up to bonk title!
+            state.jumpBuffer = 0.11;
+            state.jumpHeld = true;
+            demo.step = 3;
+            demo.timer = Math.min(demo.timer, 0.9);
+          }
+        }
+      }
 
       if (dir !== 0) {
         state.facing = dir as 1 | -1;
@@ -583,8 +715,8 @@ export function Hero() {
           {brokenLetters.size >= TOTAL_BREAKABLE_LETTERS
             ? "TITLE SHATTERED! · PRESS R TO RESTORE"
             : platformStarted
-              ? "SMASH THE TITLE LETTERS! · SPACE FIREBALL · R RESET"
-              : "A/D MOVE · W JUMP · SPACE OR HEAD-BONK TO ATTACK THE TITLE"}
+              ? "YOU’RE IN CONTROL · A/D MOVE · W JUMP · SPACE FIREBALL · R RESET"
+              : "DEMO: CHARACTER ATTACKS THE TITLE · PRESS A/D/W OR SPACE TO PLAY"}
         </span>
       </div>
     </section>

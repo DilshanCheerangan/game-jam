@@ -2213,6 +2213,11 @@ p {
     font-size: 9px;
     padding: 8px 10px;
   }
+  .spark-status {
+    left: 36px;
+    transform: none;
+    bottom: 84px;
+  }
   .about-layout {
     gap: 50px;
   }
@@ -2515,6 +2520,18 @@ p {
     position: absolute;
     top: 1px;
     margin-top: 0;
+  }
+}
+@media (max-width: 768px) {
+  .hero-platform-layer,
+  .platform-hint {
+    display: none;
+  }
+  .hero-scene > .hero-adventurer {
+    display: block;
+  }
+  .hero-content {
+    padding-top: 135px;
   }
 }
 @media (max-width: 600px) {
@@ -3737,26 +3754,19 @@ main > .section {
     bottom: 20%;
   }
   .spark-status {
-    left: 16px;
-    transform: none;
-    bottom: 82px;
-    font-size: 8px;
-    padding: 7px 9px;
-    max-width: 145px;
-    white-space: normal;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 196px;
+    font-size: 9px;
+    padding: 7px 11px;
+    max-width: calc(100vw - 32px);
+    white-space: nowrap;
     line-height: 1.4;
-    justify-content: flex-start;
+    justify-content: center;
   }
   .spark-symbol {
     font-size: 23px;
   }
-  .platform-hint {
-    display: none;
-  }
-  .platform-one { left: 10%; width: 26%; }
-  .platform-two { left: 38%; width: 24%; }
-  .platform-three { left: 65%; width: 25%; }
-  .hero-platform-player { transform-origin: bottom left; }
 }
 @media (prefers-reduced-motion: reduce) {
   .world-outgoing {

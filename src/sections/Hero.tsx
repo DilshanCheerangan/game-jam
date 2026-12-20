@@ -75,6 +75,7 @@ export function Hero() {
     const spriteWrap = playerSpriteWrap.current;
     const canvas = fxCanvas.current;
     if (!layer || !player || !spriteWrap || !canvas || reduced) return;
+    if (window.matchMedia("(max-width: 768px)").matches) return;
 
     const ctx = canvas.getContext("2d");
     const keys = new Set<string>();
@@ -580,10 +581,10 @@ export function Hero() {
         <span className="platform-hint-dot">●</span>
         <span>
           {brokenLetters.size >= TOTAL_BREAKABLE_LETTERS
-            ? "TITLE SHATTERED · R TO RESTORE"
+            ? "TITLE SHATTERED! · PRESS R TO RESTORE"
             : platformStarted
-              ? "JUMP-BONK OR SPACE TO HIT TITLE · R TO RESET"
-              : "WASD / ARROWS TO MOVE · SPACE TO ATTACK"}
+              ? "SMASH THE TITLE LETTERS! · SPACE FIREBALL · R RESET"
+              : "A/D MOVE · W JUMP · SPACE OR HEAD-BONK TO ATTACK THE TITLE"}
         </span>
       </div>
     </section>

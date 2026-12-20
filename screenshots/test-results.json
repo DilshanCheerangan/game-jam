@@ -1,0 +1,146 @@
+{
+  "timestamp": "2026-12-20T18:12:49.544Z",
+  "results": [
+    {
+      "name": "Reduced motion skips boot and disables continuous CSS animation",
+      "status": "passed"
+    },
+    {
+      "name": "Hidden sparks collect by keyboard, celebrate, and reset",
+      "status": "passed"
+    },
+    {
+      "name": "Surprise me changes worlds without moving keyboard focus",
+      "status": "passed"
+    },
+    {
+      "name": "Quest adventurer moves to the selected checkpoint",
+      "status": "passed"
+    },
+    {
+      "name": "All section anchors resolve to existing elements",
+      "status": "passed"
+    },
+    {
+      "name": "All desktop HUD links navigate and active section updates",
+      "status": "passed"
+    },
+    {
+      "name": "Both hero CTAs scroll to their intended sections",
+      "status": "passed"
+    },
+    {
+      "name": "NPC dialogue continues, skips, and restarts",
+      "status": "passed"
+    },
+    {
+      "name": "All four worlds update artwork and descriptive panels",
+      "status": "passed"
+    },
+    {
+      "name": "World tabs support arrow, Home, and End keyboard navigation",
+      "status": "passed"
+    },
+    {
+      "name": "Every quest checkpoint updates accessible details",
+      "status": "passed"
+    },
+    {
+      "name": "Character selection and next stage keyboard focus",
+      "status": "passed"
+    },
+    {
+      "name": "Required fields validate inline and focus the first error",
+      "status": "passed"
+    },
+    {
+      "name": "Age rejects values below 13, above 19, and fractional ages",
+      "status": "passed"
+    },
+    {
+      "name": "Optional email rejects malformed values",
+      "status": "passed"
+    },
+    {
+      "name": "Back preserves profile and chosen character",
+      "status": "passed"
+    },
+    {
+      "name": "Conditional team fields and required team-name validation",
+      "status": "passed"
+    },
+    {
+      "name": "Review, completion, and reset work without data transmission",
+      "status": "passed"
+    },
+    {
+      "name": "Solo path accepts minimum age and an omitted email or character",
+      "status": "passed"
+    },
+    {
+      "name": "FAQ accordions open and close with keyboard",
+      "status": "passed"
+    },
+    {
+      "name": "Footer section links and return-to-spawn work",
+      "status": "passed"
+    },
+    {
+      "name": "Mobile menu toggles, Escape returns focus, and links close the menu",
+      "status": "passed"
+    },
+    {
+      "name": "Mobile registration accepts age 19 and keeps step headings in view",
+      "status": "passed"
+    },
+    {
+      "name": "Mobile world selection and vertical quest map remain usable",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout at 360px has no horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout at 390px has no horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout at 768px has no horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout at 1024px has no horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout at 1440px has no horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "Responsive layout at 1920px has no horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "No browser runtime or console errors",
+      "status": "passed"
+    },
+    {
+      "name": "All requests are local; profile never enters browser storage",
+      "status": "passed"
+    },
+    {
+      "name": "World switching crossfades and cleans up outgoing scenes",
+      "status": "passed"
+    },
+    {
+      "name": "Section bridges animate with natural scrolling",
+      "status": "passed"
+    },
+    {
+      "name": "Boot sequence stays skipped within the browsing session",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

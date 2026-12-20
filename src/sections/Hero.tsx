@@ -568,7 +568,7 @@ export function Hero() {
       )}
       <HiddenSparks />
       <div className="hero-bottom">
-        <span className="coordinate">WORLD_001 / THE BEGINNING</span>
+        <span className="coordinate">WORLD_001 / START</span>
         <a className="scroll-cue" href="#about">
           <span>SCROLL TO DISCOVER</span>
           <ChevronDown size={18} />

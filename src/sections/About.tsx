@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Sprite } from "../components/Sprite";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 const dialogue = [
-  "Hey, adventurer! Ever wondered how video games are made?",
-  "A game jam is a creative challenge where you team up and build a game in a limited time.",
-  "Never made a game before? No problem. Beginners are welcome!",
-  "Bring your imagination. Your tiny world starts here.",
+  "Hey! Ready to build your own game from scratch?",
+  "A game jam is a sprint: team up, pick a small idea, and make something playable before the clock runs out.",
+  "Never made a game before? Totally fine—half the room starts from zero.",
+  "Keep the scope tiny, test early, and have fun with it.",
 ];
 export function About() {
   const [line, setLine] = useState(0);
@@ -32,31 +32,31 @@ export function About() {
           <span>01</span> THE VILLAGE
         </p>
         <h2>
-          Every big adventure
+          Start small.
           <br />
-          starts <em>small.</em>
+          Ship a <em>real game.</em>
         </h2>
       </div>
       <div className="about-layout">
         <div className="about-copy reveal">
           <p>
-            You’ve played in other people’s worlds.
+            You’ve spent hours in other people’s games.
             <br />
-            <strong>Now, let’s build yours.</strong>
+            <strong>Now spend a day building your own.</strong>
           </p>
           <p>
-            One day. A few new teammates. An idea that’s entirely yours. The GDA
-            CUSAT Teen Game Jam is a space to experiment, make games, and
-            discover what you can create together.
+            One day. A small squad. A playable prototype by evening. The GDA
+            CUSAT Teen Game Jam is where you team up, scope an idea down to
+            what actually works, and ship it.
           </p>
           <p>
-            Code your first character, draw a strange little creature, or dream
-            up a story. Then share your creation at the showcase. Beginners,
-            this is your starting point.
+            Code a character controller, draw pixel sprites, or design a tight
+            five-minute level. Then playtest everyone else’s builds at the
+            showcase.
           </p>
           <div className="inline-tags">
             <span>✦ BEGINNER FRIENDLY</span>
-            <span>✦ FREE TO EXPLORE</span>
+            <span>✦ FREE ENTRY</span>
           </div>
         </div>
         <div className="npc-panel reveal">

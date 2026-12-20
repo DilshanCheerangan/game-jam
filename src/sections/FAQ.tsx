@@ -5,17 +5,17 @@ export function FAQ() {
     <section id="faq" className="section faq-section">
       <div className="faq-intro reveal">
         <p className="eyebrow">
-          <span>06</span> THE GUILD
+          <span>06</span> FAQ
         </p>
         <h2>
-          A little
+          Got
           <br />
-          <em>quest guidance.</em>
+          <em>questions?</em>
         </h2>
         <p>
-          New adventures come with questions.
+          Quick answers before
           <br />
-          Here are a few answers.
+          you jump in.
         </p>
         <span className="faq-decoration" aria-hidden="true">
           ?

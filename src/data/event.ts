@@ -2,7 +2,7 @@ export const event = {
   name: "GDA CUSAT Teen Game Jam",
   host: "GDA CUSAT",
   title: "Tiny Worlds ’26",
-  tagline: "Small worlds. Infinite possibilities.",
+  tagline: "Build a tiny world in eight hours.",
   date: "6 December 2026",
   shortDate: "6 DEC 2026",
   time: "10 AM – 6 PM",
@@ -19,9 +19,9 @@ export const worlds = [
     name: "Enchanted Forest",
     label: "01 / THE WILD",
     color: "#bef264",
-    subtitle: "A little wild. A lot of wonder.",
+    subtitle: "Micro-ecosystems and hidden paths.",
     description:
-      "What if an entire adventure lived beneath a single leaf? Build a hidden ecosystem of glowing mushrooms, curious creatures, and very big possibilities.",
+      "Zoom in on a single square foot of forest floor. Design a stealth, puzzle, or survival game around glowing fungi, bugs, and mossy ruins.",
     prompt: "Imagine a village inside an ancient tree.",
   },
   {
@@ -29,9 +29,9 @@ export const worlds = [
     name: "Cosmic Frontier",
     label: "02 / THE UNKNOWN",
     color: "#c4a0ff",
-    subtitle: "One small planet. Your whole universe.",
+    subtitle: "Tiny orbits. Big gravity.",
     description:
-      "Hop between pocket-sized planets, collect fallen stars, and make a home at the edge of the cosmos. Even the smallest orbit can hold an epic story.",
+      "Build around a planet you can cross in ten seconds. Play with low-gravity jumps, asteroid hops, and compact space stations.",
     prompt: "Imagine a planet you can walk around in a minute.",
   },
   {
@@ -39,9 +39,9 @@ export const worlds = [
     name: "Ocean Kingdom",
     label: "03 / THE DEEP",
     color: "#67e8f9",
-    subtitle: "Tiny tides. Hidden treasures.",
+    subtitle: "A whole ecosystem in a tide pool.",
     description:
-      "Dive into a civilization in a tide pool. Follow lanternfish through coral streets and discover the extraordinary world beneath an ordinary ripple.",
+      "Turn a shallow rock pool or seashell into a playable map—current puzzles, deep-sea critters, and hidden reefs.",
     prompt: "Imagine an underwater city inside a seashell.",
   },
   {
@@ -49,9 +49,9 @@ export const worlds = [
     name: "Micro Metropolis",
     label: "04 / THE FUTURE",
     color: "#f9a8d4",
-    subtitle: "A big city on a very small scale.",
+    subtitle: "A city built on a circuit board.",
     description:
-      "Turn a circuit board into a neon neighborhood. Give tiny robots a place to belong, invent impossible transport, and make every pixel feel alive.",
+      "Scale a city down to silicon and solder. Route tiny bots, dodge static sparks, and build a skyline inside a desktop.",
     prompt: "Imagine a bustling city on your desktop.",
   },
 ] as const;
@@ -61,31 +61,31 @@ export const programme = [
     title: "Welcome & check-in",
     tag: "SPAWN POINT",
     description:
-      "Arrive at CUSAT campus, get your bearings, and meet the other creators setting out on the adventure.",
+      "Check in at CUSAT campus, grab your badge, and meet the other jammers.",
   },
   {
     title: "Team formation",
     tag: "FIND YOUR PARTY",
     description:
-      "Form a team of 2–3 participants. Combine different ideas and creative interests to imagine something together.",
+      "Pitch quick ideas and pair up into teams of 2–3—solo sign-ups welcome.",
   },
   {
     title: "Theme briefing",
     tag: "UNLOCK THE WORLD",
     description:
-      "Explore Tiny Worlds, brainstorm possibilities, and decide on a small idea your team wants to bring to life.",
+      "Unpack the Tiny Worlds theme, pick a scope that fits one day, and start prototyping.",
   },
   {
     title: "Game building",
     tag: "THE MAIN QUEST",
     description:
-      "Sketch, experiment, code, and create. Turn your team’s tiny idea into a playable game, one decision at a time.",
+      "Code, draw sprites, design levels, and playtest. Ship something playable by evening.",
   },
   {
     title: "Showcase",
     tag: "SHARE YOUR STORY",
     description:
-      "Show what you made, explore other teams’ creations, and celebrate a day of learning and imagination.",
+      "Play every team’s build, trade feedback, and see how different teams tackled the same theme.",
   },
 ];
 export const faqs = [
@@ -95,7 +95,7 @@ export const faqs = [
   ],
   [
     "Can I join without experience?",
-    "Yes! Beginners are welcome. Curiosity and imagination are a great place to start. You can explore coding, art, design, and storytelling with your team.",
+    "Yes! No prior jam experience needed. You can contribute code, art, sound, or level design—and learn as you build.",
   ],
   [
     "Who can participate?",

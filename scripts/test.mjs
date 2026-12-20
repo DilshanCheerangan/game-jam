@@ -122,22 +122,22 @@ await test("Both hero CTAs scroll to their intended sections", async () => {
 });
 await test("NPC dialogue continues, skips, and restarts", async () => {
   await expect(page.locator(".dialogue-box .sr-only")).toContainText(
-    "Ever wondered",
+    "Ready to build your own game",
   );
   await page
     .locator(".dialogue-box")
     .getByRole("button", { name: "Continue" })
     .click();
   await expect(page.locator(".dialogue-box .sr-only")).toContainText(
-    "creative challenge",
+    "sprint",
   );
   await page.getByRole("button", { name: "Skip dialogue" }).click();
   await expect(page.locator(".dialogue-box .sr-only")).toContainText(
-    "Bring your imagination",
+    "Keep the scope tiny",
   );
   await page.getByRole("button", { name: "Again" }).click();
   await expect(page.locator(".dialogue-box .sr-only")).toContainText(
-    "Ever wondered",
+    "Ready to build your own game",
   );
 });
 await test("All four worlds update artwork and descriptive panels", async () => {

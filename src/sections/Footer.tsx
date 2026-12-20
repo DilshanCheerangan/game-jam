@@ -11,14 +11,14 @@ export function Footer() {
         <Sprite variant={3} className="resting-adventurer" />
       </div>
       <div className="footer-content">
-        <p className="eyebrow">THIS IS ONLY THE BEGINNING</p>
+        <p className="eyebrow">GDA CUSAT · 6 DECEMBER 2026</p>
         <h2>
-          Build small.
+          Keep it small.
           <br />
-          <em>Dream infinitely.</em>
+          <em>Make it playable.</em>
         </h2>
         <a className="button primary" href="#register">
-          YOUR WORLD IS WAITING <span aria-hidden="true">✦</span>
+          TRY REGISTRATION DEMO <span aria-hidden="true">✦</span>
         </a>
       </div>
       <div className="footer-bottom">

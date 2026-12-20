@@ -23,16 +23,16 @@ export function WorldExplorer() {
       <div className="split-heading reveal">
         <div>
           <p className="eyebrow">
-            <span>02</span> THE MULTIVERSE
+            <span>02</span> THEME IDEAS
           </p>
           <h2>
-            Small is a <em>big idea.</em>
+            Small scope. <em>Big personality.</em>
           </h2>
         </div>
         <p>
-          A world in a leaf. A city in a circuit.
+          A boss fight in a teacup. A city on a PCB.
           <br />
-          Where will your imagination take you?
+          Pick a direction—or invent your own.
         </p>
       </div>
       <div
@@ -120,7 +120,7 @@ export function WorldExplorer() {
             <Landscape world={world.id} variant="world" />
             <ParticleField color={world.color} />
             <span className="world-coordinate">{world.label}</span>
-            <span className="world-art-tag">A TINY WORLD, WAITING FOR YOU</span>
+            <span className="world-art-tag">CONCEPT PROMPT</span>
           </div>
           <div className="world-copy" key={`${world.id}-copy`}>
             <span className="eyebrow">
@@ -137,7 +137,7 @@ export function WorldExplorer() {
         </div>
       </div>
       <p className="section-caption">
-        FOUR SPARKS OF INSPIRATION. ONE THEME: <strong>TINY WORLDS.</strong>
+        FOUR DIRECTIONS FOR ONE THEME: <strong>TINY WORLDS.</strong>
         <span>
           These are creative starting points, not competition categories.
         </span>

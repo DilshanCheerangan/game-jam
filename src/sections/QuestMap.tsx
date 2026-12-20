@@ -68,15 +68,15 @@ export function QuestMap() {
             <span>04</span> THE QUEST MAP
           </p>
           <h2>
-            A day worth
+            One day.
             <br />
-            <em>playing through.</em>
+            <em>Start to playable.</em>
           </h2>
         </div>
         <p>
-          From “hello” to “look what we made.”
+          From check-in to live playtesting.
           <br />
-          Select a checkpoint to explore the journey.
+          Click any checkpoint for details.
         </p>
       </div>
       <div ref={root} className="quest-board reveal">
@@ -116,7 +116,7 @@ export function QuestMap() {
               </button>
             ))}
           </div>
-          <span className="map-caption">THE ADVENTURE IS THE REWARD</span>
+          <span className="map-caption">10:00 AM → 6:00 PM</span>
         </div>
         <div className="quest-detail" id="quest-detail" aria-live="polite">
           <span className="quest-index">

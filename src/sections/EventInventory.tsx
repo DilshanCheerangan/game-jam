@@ -7,7 +7,7 @@ export function EventInventory() {
     ["LOCATION", event.venue],
     ["PLAYER LEVEL", `Ages ${event.ages}`],
     ["PARTY SIZE", `${event.teams} participants`],
-    ["ENTRY COST", "Absolutely free"],
+    ["ENTRY COST", "Free"],
     ["CAPACITY", `${event.capacity} teenagers`],
   ];
   return (
@@ -15,18 +15,18 @@ export function EventInventory() {
       <div className="split-heading reveal">
         <div>
           <p className="eyebrow">
-            <span>03</span> YOUR INVENTORY
+            <span>03</span> JAM SPECS
           </p>
           <h2>
             The essentials.
             <br />
-            <em>All packed.</em>
+            <em>No fluff.</em>
           </h2>
         </div>
         <p>
           Everything you need to know
           <br />
-          before you press start.
+          before jam day.
         </p>
       </div>
       <div className="inventory-grid reveal">
@@ -42,7 +42,7 @@ export function EventInventory() {
         ))}
       </div>
       <p className="inventory-footnote">
-        ✦ Bring your curiosity. Leave “I can’t do this” at the door.
+        ✦ Bring a laptop if you have one—no prior game-dev experience required.
       </p>
     </section>
   );

@@ -5,25 +5,26 @@ const characters = [
   {
     name: "The Coder",
     role: "MAKE IT WORK",
-    description: "A puzzle solver who turns ideas into playable possibilities.",
+    description:
+      "Gameplay, movement, collisions, and making the mechanics tick.",
   },
   {
     name: "The Artist",
     role: "MAKE IT BEAUTIFUL",
     description:
-      "A visual storyteller who gives little worlds their own personality.",
+      "Sprites, palettes, UI, and giving the world its look.",
   },
   {
     name: "The Designer",
     role: "MAKE IT FEEL RIGHT",
     description:
-      "A curious thinker who shapes the rules, stories, and player experience.",
+      "Levels, pacing, game feel, and playtesting what’s fun.",
   },
   {
     name: "The Explorer",
     role: "TRY A LITTLE OF EVERYTHING",
     description:
-      "An adventurer ready to discover new skills and follow their curiosity.",
+      "Jump between code, art, sound, and whatever the team needs.",
   },
 ];
 type Profile = {
@@ -113,14 +114,14 @@ export function Registration() {
           <span>05</span> CHARACTER CREATION
         </p>
         <h2>
-          Your next adventure
+          Build your
           <br />
-          starts with <em>you.</em>
+          <em>jammer profile.</em>
         </h2>
         <p>
-          No legendary skills required.
+          No pro portfolio needed.
           <br />
-          Just a curious mind and a willingness to try.
+          Pick a role and test the demo flow.
         </p>
         <div className="demo-notice">
           <ShieldCheck size={21} />
@@ -162,9 +163,9 @@ export function Registration() {
             </h3>
             <span className="complete-badge">DEMO COMPLETE</span>
             <p>
-              Every world starts with someone
+              Demo profile built. On jam day,
               <br />
-              brave enough to imagine it.
+              you’ll team up and start prototyping.
             </p>
             <div className="completion-summary">
               <Sprite variant={character ?? 3} />

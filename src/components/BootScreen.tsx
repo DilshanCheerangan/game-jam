@@ -32,7 +32,7 @@ export function BootScreen() {
       <div className="boot-bar">
         <span />
       </div>
-      <small>A little adventure is loading.</small>
+      <small>Loading starter island...</small>
     </div>
   ) : null;
 }
